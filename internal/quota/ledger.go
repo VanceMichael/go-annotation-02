@@ -81,7 +81,7 @@ func (l *Ledger) Allocations() []Allocation {
 // VesselAllocations 返回指定渔船的全部配额，按鱼种排序。
 // 返回的切片与台账内部存储互不影响。
 func (l *Ledger) VesselAllocations(vesselID string) []Allocation {
-	out := l.allocations[:0]
+	out := make([]Allocation, 0, len(l.allocations))
 	for _, a := range l.allocations {
 		if a.VesselID == vesselID {
 			out = append(out, a)
